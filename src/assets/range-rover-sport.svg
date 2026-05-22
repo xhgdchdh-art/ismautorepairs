@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
+  <defs>
+    <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#7c5cff" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#33d6ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ee7b7" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#121827"/>
+      <stop offset="0.4" stop-color="#0b1020"/>
+      <stop offset="0.75" stop-color="#151b2b"/>
+      <stop offset="1" stop-color="#0a0f1e"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.0"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feColorMatrix
+        in="b"
+        type="matrix"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.8 0"
+        result="s"
+      />
+      <feMerge>
+        <feMergeNode in="s"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16" result="b"/>
+      <feColorMatrix in="b" type="matrix"
+        values="1 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+                0 0 0 0.9 0" />
+    </filter>
+  </defs>
+
+  <!-- NOTE: Placeholder silhouette (swap with a real render asset). -->
+  <g opacity="0.92">
+    <ellipse cx="600" cy="505" rx="420" ry="55" fill="#000" opacity="0.55" filter="url(#softShadow)"/>
+    <ellipse cx="600" cy="500" rx="330" ry="34" fill="#fff" opacity="0.05"/>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <path
+      d="M220 370
+         C270 315, 360 275, 470 265
+         L690 245
+         C790 240, 890 265, 965 315
+         L1035 360
+         C1060 375, 1080 395, 1085 425
+         L1090 455
+         C1095 490, 1070 510, 1030 510
+         L260 510
+         C215 510, 190 490, 195 450
+         L200 420
+         C205 395, 215 382, 220 370 Z"
+      fill="url(#body)"
+      stroke="rgba(255,255,255,0.10)"
+      stroke-width="3"
+    />
+
+    <!-- Roof / greenhouse -->
+    <path
+      d="M405 292
+         C460 260, 560 242, 650 238
+         C740 234, 820 252, 885 295
+         L840 345
+         C770 318, 710 312, 610 318
+         C520 324, 455 330, 390 355
+         Z"
+      fill="rgba(255,255,255,0.06)"
+      stroke="rgba(255,255,255,0.08)"
+      stroke-width="2"
+    />
+
+    <!-- Front fascia glow -->
+    <path d="M965 315 L1035 360 C1052 372 1068 388 1076 410 L975 410 Z"
+      fill="url(#g1)" opacity="0.22" filter="url(#glow)"/>
+
+    <!-- Grille -->
+    <rect x="900" y="360" width="130" height="70" rx="18"
+      fill="rgba(0,0,0,0.45)" stroke="rgba(255,255,255,0.10)" stroke-width="2"/>
+    <path d="M910 375 H1020 M910 392 H1020 M910 409 H1020"
+      stroke="rgba(255,255,255,0.10)" stroke-width="2"/>
+
+    <!-- Headlight -->
+    <path d="M840 372 C870 355, 905 354, 935 368 C910 392, 878 402, 842 402 Z"
+      fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+
+    <!-- Wheel arches -->
+    <path d="M335 510 C330 455, 380 420, 435 420 C490 420, 530 455, 530 510"
+      fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8" opacity="0.6"/>
+    <path d="M730 510 C725 455, 775 420, 830 420 C885 420, 925 455, 925 510"
+      fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8" opacity="0.6"/>
+
+    <!-- Wheels -->
+    <g>
+      <circle cx="430" cy="510" r="74" fill="#0a0f1e" stroke="rgba(255,255,255,0.12)" stroke-width="4"/>
+      <circle cx="430" cy="510" r="42" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" stroke-width="3"/>
+      <path d="M430 468 V552 M388 510 H472 M402 482 L458 538 M402 538 L458 482"
+        stroke="rgba(255,255,255,0.16)" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+    </g>
+    <g>
+      <circle cx="825" cy="510" r="74" fill="#0a0f1e" stroke="rgba(255,255,255,0.12)" stroke-width="4"/>
+      <circle cx="825" cy="510" r="42" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" stroke-width="3"/>
+      <path d="M825 468 V552 M783 510 H867 M797 482 L853 538 M797 538 L853 482"
+        stroke="rgba(255,255,255,0.16)" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+    </g>
+
+    <!-- Specular sweep -->
+    <path d="M260 420 C420 340, 650 330, 980 360"
+      stroke="url(#shine)" stroke-width="40" opacity="0.9"/>
+  </g>
+</svg>
+
